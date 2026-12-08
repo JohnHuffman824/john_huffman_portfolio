@@ -1,4 +1,4 @@
-import type { Edge, Segment } from "./types";
+import type { Edge, Point, Segment } from "./types";
 import type { ThemeColors } from "./canvas";
 
 export function createRenderer(
@@ -81,6 +81,7 @@ export function createRenderer(
     highlightedFront: Set<number>;
     highlightedBack: Set<number>;
     colors: ThemeColors;
+    viewpoint?: Point;
   }): void {
     const { edges, drawnIds, partitionLines, highlightedFront, highlightedBack, colors } = params;
 
@@ -112,7 +113,43 @@ export function createRenderer(
         highlightEdge(edge, "back", colors);
       }
     }
+
+    // Viewpoint camera icon
+    if (params.viewpoint) {
+      drawViewpoint(params.viewpoint, colors);
+    }
   }
 
-  return { clear, drawEdgeLine, drawPartitionLine, highlightEdge, drawAll };
+  function drawViewpoint(point: Point, colors: ThemeColors): void {
+    const s = 10; // half-size of camera body
+    ctx.save();
+    ctx.globalAlpha = transparent ? 0.7 : 0.9;
+
+    // Camera body (rounded rect)
+    ctx.fillStyle = colors.accent;
+    ctx.beginPath();
+    ctx.roundRect(point.x - s, point.y - s * 0.6, s * 2, s * 1.2, 3);
+    ctx.fill();
+
+    // Outline for contrast
+    ctx.strokeStyle = colors.foreground;
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = transparent ? 0.4 : 0.5;
+    ctx.stroke();
+
+    // Lens (circle)
+    ctx.globalAlpha = transparent ? 0.7 : 0.9;
+    ctx.fillStyle = colors.background;
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, s * 0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Viewfinder bump
+    ctx.fillStyle = colors.accent;
+    ctx.fillRect(point.x + s * 0.25, point.y - s * 0.6 - 4, s * 0.5, 4);
+
+    ctx.restore();
+  }
+
+  return { clear, drawEdgeLine, drawPartitionLine, highlightEdge, drawViewpoint, drawAll };
 }

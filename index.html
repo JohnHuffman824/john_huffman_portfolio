@@ -4,19 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jack Huffman</title>
-    <meta name="description" content="Full-stack developer in Austin, TX building web apps that solve real problems." />
+    <meta name="description" content="Software developer in Austin, TX building web apps that solve real problems." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jack Huffman" />
-    <meta property="og:description" content="Full-stack developer in Austin, TX building web apps that solve real problems." />
+    <meta property="og:description" content="Software developer in Austin, TX building web apps that solve real problems." />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:url" content="/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jack Huffman" />
-    <meta name="twitter:description" content="Full-stack developer in Austin, TX building web apps that solve real problems." />
+    <meta name="twitter:description" content="Software developer in Austin, TX building web apps that solve real problems." />
     <meta name="twitter:image" content="/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>html{opacity:0}</style>
     <script>
       document.documentElement.classList.toggle('dark',
         localStorage.theme === 'dark' ||
@@ -26,16 +27,16 @@
   <body class="min-h-screen">
 
     <!-- Ambient page gradient (fixed behind everything) -->
-    <div class="page-glow" aria-hidden="true"></div>
+    <div class="page-glow-blue" aria-hidden="true"></div>
+    <div class="page-glow-amber" aria-hidden="true"></div>
 
     <main>
 
       <!-- ═══ Hero ═══ -->
       <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
           <h1 class="hero-name">Jack Huffman</h1>
-          <p class="hero-role">Full-Stack Developer &middot; Austin, TX</p>
+          <p class="hero-role">Software Developer &middot; Austin, TX</p>
           <div class="hero-links">
             <a href="https://github.com/JohnHuffman824" target="_blank" rel="noopener noreferrer" title="GitHub">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -61,16 +62,6 @@
             <div class="about-left">
               <img src="/headshot.jpg" alt="Jack Huffman" class="about-headshot" />
               <div class="about-detail">
-                <h3 class="detail-label">Experience</h3>
-                <p class="detail-title">Spider Strategies</p>
-                <p class="detail-subtitle">Software Developer &middot; Dec 2024 &ndash; Present</p>
-                <p class="detail-desc">
-                  Lead development of Impact Assistant, an AI chatbot for enterprise
-                  performance management. Full-stack across JavaScript, TypeScript, and Kotlin.
-                  Government compliance and security procedures.
-                </p>
-              </div>
-              <div class="about-detail">
                 <h3 class="detail-label">Education</h3>
                 <p class="detail-title">Carleton College</p>
                 <p class="detail-subtitle">BA Computer Science, Minor in Mathematics &middot; Nov 2024</p>
@@ -87,7 +78,7 @@
                   then at Bishop Garcia Diego High School in Santa Barbara. Coaching taught
                   me that the tools available to small programs are terrible: clunky playbook
                   apps designed for the NFL, not for a coach drawing plays at midnight before
-                  a Saturday game. So I built Play-Smith.
+                  a Saturday game. So I built PlaySmith.
                 </p>
                 <p>
                   Now I'm a full-stack developer at Spider Strategies, where I lead
@@ -101,9 +92,39 @@
           <div id="tech-marquee"></div>
         </section>
 
+        <!-- ═══ Experience ═══ -->
+        <div class="section-header" data-reveal>
+          <h2 class="section-header-title">Experience</h2>
+        </div>
+
+        <section class="showcase" data-reveal>
+          <div class="showcase-content">
+            <h2 class="showcase-title">Spider Strategies</h2>
+            <p class="showcase-subtitle">Software Developer &middot; Dec 2024 &ndash; Present</p>
+            <p class="showcase-desc">
+              Lead development of Impact Assistant, an AI chatbot for enterprise
+              performance management. Full-stack across JavaScript, TypeScript, and
+              Kotlin. Work with government agencies on compliance and security procedures.
+            </p>
+            <div class="showcase-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Kotlin</span>
+              <span class="tag">AI Chatbot</span>
+              <span class="tag">Enterprise Software</span>
+              <span class="tag">Government Security</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Projects ═══ -->
+        <div class="section-header" data-reveal>
+          <h2 class="section-header-title">Projects</h2>
+        </div>
+
         <section class="showcase showcase-bg" data-reveal data-modal="playsmith-modal" style="background-image: url('/playsmith-bg.png'); background-position: center 40%;">
           <div class="showcase-content">
-            <h2 class="showcase-title">Play-Smith</h2>
+            <h2 class="showcase-title">PlaySmith</h2>
             <p class="showcase-subtitle">Football Playbook Creator</p>
             <p class="showcase-desc">
               A web-based play designer and playbook manager for football coaches.
@@ -205,7 +226,7 @@
 
     <dialog id="playsmith-modal" class="modal">
       <button class="modal-close" aria-label="Close">&times;</button>
-      <h2 class="text-2xl font-bold">Play-Smith</h2>
+      <h2 class="text-2xl font-bold">PlaySmith</h2>
       <p class="text-sm font-medium mt-1" style="color: var(--accent);">Football Playbook Creator</p>
       <p class="mt-4 text-sm leading-relaxed" style="color: var(--muted-foreground);">
         A web-based play designer and playbook manager built for football

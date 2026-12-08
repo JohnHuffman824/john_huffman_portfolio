@@ -5,7 +5,7 @@ import { setupCanvas, getThemeColors, onThemeChange } from "./canvas";
 import { createRenderer } from "./renderer";
 import { AnimationController } from "./animation";
 import { renderControls, updatePlayButton } from "./controls";
-import type { BuildStep, TraversalStep, Edge } from "./types";
+import type { BuildStep, TraversalStep, Edge, Point } from "./types";
 
 interface BSPDemoOptions {
   autoplay?: boolean;
@@ -45,18 +45,26 @@ export function initBSPDemo(options: BSPDemoOptions = {}): void {
   for (const e of treeEdges) edgeMap.set(e.id, e);
   const allEdges = Array.from(edgeMap.values());
 
-  // Traverse the BSP tree from a viewpoint
-  function randomViewpoint(): { x: number; y: number } {
-    return {
-      x: Math.random() * cssWidth,
-      y: Math.random() * cssHeight,
-    };
+  // Traverse the BSP tree from a viewpoint (outside center third to avoid logo)
+  let currentViewpoint: Point = { x: 0, y: 0 };
+
+  function randomViewpoint(): Point {
+    let x: number, y: number;
+    do {
+      x = Math.random() * cssWidth;
+      y = Math.random() * cssHeight;
+    } while (
+      x > cssWidth / 3 && x < (2 * cssWidth) / 3 &&
+      y > cssHeight / 3 && y < (2 * cssHeight) / 3
+    );
+    return { x, y };
   }
 
   function retraverse(): TraversalStep[] {
+    currentViewpoint = randomViewpoint();
     const steps: TraversalStep[] = [];
     if (tree) {
-      traverseBSP(tree, randomViewpoint(), steps);
+      traverseBSP(tree, currentViewpoint, steps);
     }
     return steps;
   }
@@ -75,7 +83,7 @@ export function initBSPDemo(options: BSPDemoOptions = {}): void {
     allEdges,
     (state) => {
       const colors = getThemeColors();
-      renderer.drawAll({ ...state, colors });
+      renderer.drawAll({ ...state, colors, viewpoint: currentViewpoint });
     },
     (phase) => {
       updatePlayButton(phase, controller.getState().playing);
